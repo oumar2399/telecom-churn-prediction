@@ -8,7 +8,7 @@ Using data on 100,000 customers (usage, billing, phone, contract), this project 
 
 ## Results so far
 - Model: LightGBM, compared against a simple baseline (logistic regression)
-- Score: AUC 0.70 on unseen customers (0.5 = random guessing, 1.0 = perfect)
+- Score: AUC 0.70 after tuning with Optuna (30 trials, tracked in MLflow).
 - The 10% of customers the model flags as riskiest actually left 81% of the time, versus about 50% on average. Marketing can focus its budget where it matters.
 - Strongest warning signs: an old phone, a sudden drop in usage, and being 10 to 12 months into the contract.
 
