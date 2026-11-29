@@ -1,0 +1,11 @@
+# Python environment
+myenv/
+
+# Data (too big, and private)
+data/
+
+# Automatic files made by Python and Jupyter
+__pycache__/
+.ipynb_checkpoints/docs/Dataset Overview.docx
+
+docs/Dataset Overview.docx
