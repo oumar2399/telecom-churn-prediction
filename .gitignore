@@ -14,3 +14,4 @@ models/
 
 mlflow.db
 mlruns/
+reports/
