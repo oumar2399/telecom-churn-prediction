@@ -9,3 +9,5 @@ __pycache__/
 .ipynb_checkpoints/docs/Dataset Overview.docx
 
 docs/Dataset Overview.docx
+
+models/
