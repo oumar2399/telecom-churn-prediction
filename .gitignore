@@ -1,16 +1,16 @@
 # Python environment
 myenv/
 
-# Data (too big, and private)
-data/
-
 # Automatic files made by Python and Jupyter
 __pycache__/
 .ipynb_checkpoints/docs/Dataset Overview.docx
 
 docs/Dataset Overview.docx
 
-models/
+data/*
+!data/demo_customers.csv
+models/*
+!models/churn_model.joblib
 
 mlflow.db
 mlruns/

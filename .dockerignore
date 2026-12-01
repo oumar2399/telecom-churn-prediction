@@ -1,5 +1,6 @@
 myenv/
-data/
+data/*
+!data/demo_customers.csv
 mlruns/
 mlflow.db
 .git/

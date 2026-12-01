@@ -21,8 +21,8 @@ def score(file) -> pd.DataFrame:
 
 uploaded = st.file_uploader("Customer file (CSV)", type="csv")
 if uploaded is None:
-    st.info("No file yet: showing the demo file data/new_customers.csv")
-    uploaded = "data/new_customers.csv"
+    st.info("No file yet: showing the demo file data/demo_customers.csv")
+    uploaded = "data/demo_customers.csv"
 
 ranked = score(uploaded)
 
