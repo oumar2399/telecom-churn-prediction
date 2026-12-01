@@ -1,4 +1,5 @@
 # Telecom Churn Prediction
+[![Tests](https://github.com/oumar2399/telecom-churn-prediction/actions/workflows/tests.yml/badge.svg)](https://github.com/oumar2399/telecom-churn-prediction/actions/workflows/tests.yml)
 
 ## The problem
 "Churn" is when a customer cancels their mobile contract and leaves for another operator. In Japan, about 6.6% of mobile numbers switched operator in FY2025 using number portability (MNP). Winning a new customer costs much more than keeping one, so every customer who leaves is lost revenue that is expensive to replace.
