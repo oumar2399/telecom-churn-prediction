@@ -1,0 +1,6 @@
+myenv/
+data/
+mlruns/
+mlflow.db
+.git/
+notebooks/

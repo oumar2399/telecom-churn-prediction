@@ -10,8 +10,8 @@ from sklearn.model_selection import train_test_split
 from src.data import PROJECT_ROOT, load_raw_data
 from src.features import TARGET, prepare
 
-MODELS_DIR = PROJECT_ROOT / "models"
-MODEL_PATH = MODELS_DIR / "churn_model.joblib"
+from src.data import MODEL_PATH, MODELS_DIR, PROJECT_ROOT, load_raw_data
+
 METRICS_PATH = MODELS_DIR / "metrics.json"
 
 MLFLOW_URI = "sqlite:///" + (PROJECT_ROOT / "mlflow.db").as_posix()

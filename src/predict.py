@@ -6,7 +6,8 @@ import joblib
 import pandas as pd
 
 from src.features import TARGET, prepare
-from src.train import MODEL_PATH
+from src.reasons import main_reasons
+from src.data import MODEL_PATH
 
 
 def predict(customers: pd.DataFrame, model=None) -> pd.DataFrame:
@@ -22,6 +23,7 @@ def predict(customers: pd.DataFrame, model=None) -> pd.DataFrame:
         "monthly_revenue": customers["rev_Mean"].values,
     })
     result["money_at_risk"] = (result["churn_risk"] * result["monthly_revenue"]).round(2)
+    result["main_reasons"] = main_reasons(model, X)
     return result.sort_values("money_at_risk", ascending=False)
 
 

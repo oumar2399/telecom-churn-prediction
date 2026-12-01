@@ -4,7 +4,14 @@ import pandas as pd
 
 # Columns more than 30% empty in the training data (decided once, then frozen)
 TOO_EMPTY = ["ownrent", "lor", "dwlltype", "numbcars", "HHstatin", "dwllsize"]
+# Personal information we choose NOT to use, for fairness
+SENSITIVE = ["ethnic"]
 ID_COL = "Customer_ID"
+# Columns that contain text (categories). Everything else must be a number.
+# Written by hand so that a single customer is treated exactly like during training.
+TEXT_COLS = ["new_cell", "crclscod", "asl_flag", "prizm_social_one", "area", "dualband",
+             "refurb_new", "hnd_webcap", "marital", "infobase", "kid0_2", "kid3_5",
+             "kid6_10", "kid11_15", "kid16_17", "creditcd"]
 TARGET = "churn"
 
 
@@ -22,12 +29,14 @@ def add_features(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def prepare(df: pd.DataFrame) -> pd.DataFrame:
-    """Full cleaning: drop useless columns, add clues, mark text columns as categories."""
-    df = df.drop(columns=TOO_EMPTY + [ID_COL], errors="ignore")
+    """Full cleaning: drop unused columns, fix types, add clues."""
+    df = df.drop(columns=TOO_EMPTY + SENSITIVE + [ID_COL], errors="ignore")
+    for col in df.columns:
+        if col in TEXT_COLS:
+            df[col] = df[col].fillna("unknown").astype("category")
+        else:
+            df[col] = pd.to_numeric(df[col], errors="coerce")  # anything not a number -> empty
     df = add_features(df)
-    text_cols = df.select_dtypes(exclude="number").columns
-    for col in text_cols:
-        df[col] = df[col].fillna("unknown").astype("category")
     return df
 
 
