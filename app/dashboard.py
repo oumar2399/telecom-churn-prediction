@@ -9,7 +9,7 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))  # so "src" can be fou
 from src.predict import predict  # noqa: E402
 
 st.set_page_config(page_title="Churn Risk Dashboard", page_icon="📞", layout="wide")
-st.title("📞 Who should we contact this month?")
+st.title("📞 Who should be contact this month?")
 st.write("Upload this month's customer file. The model ranks customers by **money at risk** "
          "(chance of leaving × monthly bill) and explains why.")
 
@@ -21,7 +21,7 @@ def score(file) -> pd.DataFrame:
 
 uploaded = st.file_uploader("Customer file (CSV)", type="csv")
 if uploaded is None:
-    st.info("No file yet: showing the demo file data/demo_customers.csv")
+    st.info("No file yet: showing a demo file")
     uploaded = "data/demo_customers.csv"
 
 ranked = score(uploaded)
