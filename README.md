@@ -21,6 +21,12 @@ model → risk + SHAP reasons → FastAPI service (Docker) and Streamlit dashboa
 new data → drift check (Evidently) → retrain when customers change
 every push → tests run automatically (GitHub Actions) → app redeploys
 
+## Responsible AI
+- The dataset contains an ethnicity column. It is excluded from the model (and protected
+  by a test), because offers must not depend on ethnicity. Impact on AUC: about -0.002.
+- The online demo uses shuffled data: no row is a real customer.
+- The reasons shown are risk signals found by the model, not proven causes.
+
 ## Tech stack
 Python, pandas, LightGBM, scikit-learn, MLflow, Optuna, SHAP, pytest, FastAPI,
 Docker, Streamlit, GitHub Actions, Evidently
