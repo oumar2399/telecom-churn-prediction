@@ -20,7 +20,7 @@ Using data on 100,000 customers (usage, billing, phone, contract), this project 
 ![alt text](image.png)
 
 ## Project structure
-- data/raw: original data (not shared, private)
+- data/raw: original data
 - notebooks: exploration and first model
 - src: production code
 - tests: automatic checks
