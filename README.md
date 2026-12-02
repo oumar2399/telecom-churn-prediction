@@ -22,5 +22,6 @@ Using data on 100,000 customers (usage, billing, phone, contract), this project 
 ## Project structure
 - data/raw: original data (not shared, private)
 - notebooks: exploration and first model
-- src: production code (in progress)
-- tests: automatic checks (in progress)
+- src: production code
+- tests: automatic checks
+- app: dashboard code
