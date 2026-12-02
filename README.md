@@ -14,6 +14,9 @@ Using data on 100,000 customers (usage, billing, phone, contract), this project 
 - Score: AUC 0.70 after tuning with Optuna (30 trials, tracked in MLflow).
 - The 10% of customers the model flags as riskiest actually left 81% of the time, versus about 50% on average. Marketing can focus its budget where it matters.
 - Strongest warning signs: an old phone, a sudden drop in usage, and being 10 to 12 months into the contract.
+![alt text](reports/shap_importance.png)
+
+![alt text](image.png)
 
 ## Project structure
 - data/raw: original data (not shared, private)
